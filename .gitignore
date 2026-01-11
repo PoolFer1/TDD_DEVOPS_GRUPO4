@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+venv/
+env/
+.env
+pruebas/__pycache__/
+GUIA_PASO_A_PASO.md

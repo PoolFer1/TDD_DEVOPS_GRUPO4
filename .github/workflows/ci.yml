@@ -1,0 +1,36 @@
+name: CI/CD Pipeline - TDD Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout codigo
+      uses: actions/checkout@v3
+    
+    - name: Configurar Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Instalar dependencias
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Ejecutar pruebas con pytest
+      run: |
+        pytest pruebas/ -v --cov=app --cov-report=term-missing
+    
+    - name: Generar reporte de cobertura
+      run: |
+        pytest pruebas/ --cov=app --cov-report=html
+    
+    - name: Pipeline completado
+      run: echo "Todas las pruebas pasaron correctamente"
